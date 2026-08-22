@@ -1,0 +1,40 @@
+/* Advanced animation system for FPLAYER */
+
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 10px rgba(218, 208, 255, 0.3); }
+  50% { box-shadow: 0 0 30px rgba(218, 208, 255, 0.8); }
+  100% { box-shadow: 0 0 10px rgba(218, 208, 255, 0.3); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+@keyframes float-up {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rotate-smooth {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.glow-effect {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.shimmer-effect {
+  animation: shimmer 3s linear infinite;
+}
+
+.smooth-rotate {
+  animation: rotate-smooth 20s linear infinite;
+}
+
+.reduce-motion .glow-effect,
+.reduce-motion .shimmer-effect,
+.reduce-motion .smooth-rotate {
+  animation: none;
+}
