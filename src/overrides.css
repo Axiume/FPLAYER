@@ -1,0 +1,5 @@
+/* Final composition correction: keep the recommendation, artists, and player layers legible as separate beats. */
+.home-lower{top:690px!important}
+.hero-player{top:840px!important}
+@media (max-width:1050px){.home-lower{top:540px!important}.hero-player{top:765px!important}}
+@media (max-width:720px){.home-lower{top:576px!important}.hero-player{top:808px!important}}
