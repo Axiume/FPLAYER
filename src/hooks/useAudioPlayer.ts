@@ -60,6 +60,13 @@ export function useAudioPlayer(tracks: Track[], onPlayed?: (track: Track) => voi
   }), [state.shuffled, tracks.length])
   const previous = useCallback(() => setIndex((current) => tracks.length ? (current - 1 + tracks.length) % tracks.length : 0), [tracks.length])
 
+  const pause = useCallback(() => {
+    const audio = audioRef.current
+    if (audio) audio.pause()
+    setState((current) => ({ ...current, isPlaying: false }))
+    stopAnimation(); setFrequency(emptyFrequency)
+  }, [stopAnimation])
+
   const toggle = useCallback(async () => {
     const audio = audioRef.current
     if (!audio || !track) return
@@ -93,5 +100,5 @@ export function useAudioPlayer(tracks: Track[], onPlayed?: (track: Track) => voi
 
   useEffect(() => { if (index >= tracks.length) setIndex(0) }, [index, tracks.length])
 
-  return { track, index, state, frequency, toggle, next, previous, select, seek, setVolume, setShuffle: (shuffled: boolean) => setState((current) => ({ ...current, shuffled })), setLoop: (looped: boolean) => setState((current) => ({ ...current, looped })) }
+  return { track, index, state, frequency, toggle, pause, next, previous, select, seek, setVolume, setShuffle: (shuffled: boolean) => setState((current) => ({ ...current, shuffled })), setLoop: (looped: boolean) => setState((current) => ({ ...current, looped })) }
 }
